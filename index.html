@@ -161,6 +161,26 @@ select{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--
 .totop.show{opacity:1;pointer-events:auto}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.tools{justify-content:stretch}.tools select,.tools .search{flex:1 1 100%;max-width:none}}
+/* roadmap */
+.st-now{--c:light-dark(#b54708,#f5a15a)}.st-next{--c:light-dark(#1d64b0,#7fb2f0)}.st-done{--c:light-dark(#1a7f4b,#6fd39d)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.col{padding:18px;border-radius:20px;background:var(--alt);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.col h3{font-size:18px;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.col h3 small{margin-left:auto;font:500 13px Inter,sans-serif;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.ritem{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.45;color:var(--muted);transition:border-color .2s}
+.ritem:hover{border-color:color-mix(in srgb,var(--saf) 45%,var(--line))}
+.ritem:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ritem .ic{width:38px;border-radius:11px;flex:none}
+.ritem b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.cempty{font-size:14px;color:var(--muted);padding:8px 2px}
+.rm{list-style:none;padding:0;margin:4px 0 0 6px;border-left:2px solid var(--line)}
+.rm li{position:relative;padding:2px 0 14px 20px}
+.rm li:last-child{padding-bottom:2px}
+.rm li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.rm .st{display:block;font:600 12.5px Inter,sans-serif;color:var(--c)}
+.tags .rmtag{color:var(--saf);border-color:color-mix(in srgb,var(--saf) 35%,var(--line))}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
 /* sheet */
 .sheet{position:fixed;inset:0;background:rgba(20,8,2,.55);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
 .sheet.open{display:flex}
@@ -185,7 +205,7 @@ select{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--
 <a class="skip" href="#work">Skip to projects</a>
 <header class="top"><div class="hbar">
   <a class="logo" href="#top"><i>SB</i>SB Labs</a>
-  <nav class="links" aria-label="Sections"><a href="#featured">Featured</a><a href="#work">All work</a><a href="#about">About</a><a href="#install">Install</a><a href="#contact">Contact</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#featured">Featured</a><a href="#work">All work</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#install">Install</a><a href="#contact">Contact</a></nav>
   <a class="btn dark" href="#contact">Get in touch</a>
 </div></header>
 
@@ -222,7 +242,12 @@ select{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--
   <div class="grid" id="grid" aria-live="polite"></div>
 </div></section>
 
-<section class="band" id="about"><div class="wrap">
+<section class="band" id="roadmap"><div class="wrap">
+  <div class="head"><div><h2>Roadmap</h2><p>What's being built now, what's planned next, and what has already shipped. Tap any item to open the project.</p></div><span class="kind">Updated November 2026</span></div>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap">
   <div class="head"><div><h2>About SB Labs</h2><p>A one-person studio run by Shrikant Badal, who brings more than 15 years of work in big data, cloud and AI/ML to every build.</p></div></div>
   <div class="why">
     <div><b>Built for Android</b><p>Every project ships as a native-feeling Android app, tested on real devices before release.</p></div>
@@ -231,7 +256,7 @@ select{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--
   </div>
 </div></section>
 
-<section class="band alt" id="install"><div class="wrap">
+<section class="band" id="install"><div class="wrap">
   <div class="head"><div><h2>How to install an APK</h2><p>SB Labs builds are shared as APK files. Installing one takes about a minute.</p></div></div>
   <ol class="steps">
     <li><b>Request the build</b><p>Use the request form or the button on any project. You'll get a download link by email.</p></li>
@@ -296,17 +321,17 @@ chat:'<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>',
 bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/>'
 };
 const P=[
-{id:'emberhold',n:'Emberhold',k:'game',g:'flame',c:['#ff7a18','#c2185b'],t:'The studio’s flagship game, grown out of EmberRaid and rebuilt to run as a web game inside an Android app.',f:['Evolved from the original EmberRaid while keeping its core gameplay','Rebuilt as a web game, shipped as an Android APK','Stable, crash-free builds since version 50'],tags:['Action','Web engine']},
+{id:'emberhold',rm:[{s:'done',t:'Rebuilt as a web game inside an Android app'},{s:'done',t:'Stable, crash-free builds through version 54'},{s:'now',t:'New content and polish on the stable v54 build'}],n:'Emberhold',k:'game',g:'flame',c:['#ff7a18','#c2185b'],t:'The studio’s flagship game, grown out of EmberRaid and rebuilt to run as a web game inside an Android app.',f:['Evolved from the original EmberRaid while keeping its core gameplay','Rebuilt as a web game, shipped as an Android APK','Stable, crash-free builds since version 50'],tags:['Action','Web engine']},
 {id:'kairio',n:'Kairio',k:'game',g:'star',c:['#00b4d8','#5a2ca0'],t:'An arcade game rebuilt with upgraded graphics and features.',f:['Enhanced visuals and gameplay over the first release','Its upgrade became the template for the studio’s other games'],tags:['Arcade']},
 {id:'desirush',n:'Desi Rush',k:'game',g:'run',c:['#ffb703','#e85d04'],t:'An endless runner through busy Indian streets.',f:['Dodge, dash and weave through Indian street life','Built to look good and play fast on any phone'],tags:['Endless runner']},
 {id:'puneribhau',n:'Puneri Bhau',k:'game',g:'car',c:['#ef233c','#2b2d42'],t:'An open-world game set on the streets of Pune.',f:['Free-roam Pune with buildings you can enter, each with activities','Start with your own bungalow and a sports car','Buy property and build across the city','Ride the Pune Metro','Simple, friendly touch controls'],tags:['Open world','Pune'],feat:1},
 {id:'chaapamaaro',n:'Chaapa Maaro',k:'game',g:'stamp',c:['#2a9d8f','#1d3557'],t:'Play a food and drug inspector raiding shops, stalls and restaurants.',f:['Inspired by the work of FDA Maharashtra','Inspect sellers against food and drug quality standards','Revoke the licences of vendors who fail'],tags:['Simulation','Original idea']},
-{id:'rann',n:'Rann',k:'game',g:'sword',c:['#6a040f','#141414'],t:'A one-on-one fighting game with a large roster of detailed fighters.',f:['12 to 14 playable characters','Detailed, atmospheric graphics','Online multiplayer in development'],tags:['Fighting','Multiplayer'],dev:'Multiplayer in development',feat:1},
+{id:'rann',rm:[{s:'done',t:'Renamed from Umbra Arena to Rann (v1.8)'},{s:'now',t:'Online multiplayer: fight other players in real time'}],n:'Rann',k:'game',g:'sword',c:['#6a040f','#141414'],t:'A one-on-one fighting game with a large roster of detailed fighters.',f:['12 to 14 playable characters','Detailed, atmospheric graphics','Online multiplayer in development'],tags:['Fighting','Multiplayer'],dev:'Multiplayer in development',feat:1},
 {id:'bastionbash',n:'Bastion Bash',k:'game',g:'castle',c:['#8d6e63','#3e2723'],t:'A physics castle smasher: aim, launch, and bring the walls down.',f:['Satisfying physics destruction','Characters, sounds and bright cartoon graphics'],tags:['Physics','Casual']},
 {id:'orbit',n:'Orbit Launcher',k:'app',g:'orbit',c:['#3a0ca3','#f72585'],t:'A home-screen launcher with Vastu, Panchang, AI and one-handed controls.',f:['Built-in Vastu and Panchang','Smooth, modern animation engine','AI features on the home screen','Thumb Portal for one-handed reach','Custom-designed dialogs throughout'],tags:['Launcher','AI','Panchang'],feat:1},
 {id:'aether',n:'Aether Launcher',k:'app',g:'lotus',c:['#4285f4','#34a853'],t:'A premium launcher with a glowing dock and a lotus that blooms beside the clock.',f:['Animated dock glow','A lotus that blooms beside the home-screen clock','A polished, premium home screen'],tags:['Launcher','Premium']},
-{id:'aethercar',n:'Aether Car Launcher',k:'app',g:'wheel',c:['#455a64','#0d1b2a'],t:'A launcher designed for Android car head units.',f:['Big, glanceable home screen for the dashboard','Android Auto in a side window when a phone connects (in development)'],tags:['Car','Head unit'],dev:'Upgrade in development'},
-{id:'market',n:'Aether Market Research',k:'app',g:'chart',c:['#00a86b','#0b3d2e'],t:'A stock research app built around an animated world market map.',f:['Animated world market map, the app’s signature view','In-depth stock research tools','Combines the standalone Aether Market app in one place'],tags:['Finance','Research']},
+{id:'aethercar',rm:[{s:'next',t:'Android Auto in a side window when a phone connects'}],n:'Aether Car Launcher',k:'app',g:'wheel',c:['#455a64','#0d1b2a'],t:'A launcher designed for Android car head units.',f:['Big, glanceable home screen for the dashboard','Android Auto in a side window when a phone connects (in development)'],tags:['Car','Head unit'],dev:'Upgrade in development'},
+{id:'market',rm:[{s:'now',t:'Merging the standalone Aether Market app, including the animated world market map'},{s:'next',t:'Pro-level research and analysis tools'}],n:'Aether Market Research',k:'app',g:'chart',c:['#00a86b','#0b3d2e'],t:'A stock research app built around an animated world market map.',f:['Animated world market map, the app’s signature view','In-depth stock research tools','Combines the standalone Aether Market app in one place'],tags:['Finance','Research']},
 {id:'shodasha',n:'Shodasha Vastu',k:'app',g:'compass',c:['#e9a23b','#9c2c13'],t:'Advanced 16-zone Mahavastu analysis for your home.',f:['Built on the 16-zone principles of Mahavastu','Zone-by-zone analysis and guidance'],tags:['Vastu','Home']},
 {id:'rewire',n:'Rewire',k:'app',g:'loop',c:['#7209b7','#240046'],t:'Count, limit and block reels and shorts to take back your attention.',f:['Tracks how many reels and shorts you watch','Blocks short-video feeds when you hit your limit','Detailed controls and insights'],tags:['Digital wellbeing']},
 {id:'sms',n:'Aether SMS',k:'app',g:'chat',c:['#0077b6','#023e8a'],t:'A smart SMS inbox that sorts and organises your messages.',f:['Automatically separates personal, transactional and promotional texts','Extra organising tools beyond a standard SMS app'],tags:['Messaging','Productivity']},
@@ -317,7 +342,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const bg=p=>`linear-gradient(145deg,${p.c[0]},${p.c[1]})`;
 const icon=p=>`<span class="ic" style="background:${bg(p)}"><svg viewBox="0 0 24 24">${G[p.g]}</svg></span>`;
 const kind=p=>p.k==='game'?'Game':'App';
-const tagsHtml=p=>(p.dev?`<span class="dev">${esc(p.dev)}</span>`:'')+p.tags.map(t=>`<span>${esc(t)}</span>`).join('');
+const ST={now:['In progress','st-now'],next:['Planned','st-next'],done:['Released','st-done']};
+const upcoming=p=>(p.rm||[]).some(r=>r.s!=='done');
+const tagsHtml=p=>(upcoming(p)?'<span class="rmtag">On the roadmap</span>':'')+(p.dev?`<span class="dev">${esc(p.dev)}</span>`:'')+p.tags.map(t=>`<span>${esc(t)}</span>`).join('');
 const games=P.filter(p=>p.k==='game').length,apps=P.length-games;
 $('stats').innerHTML=`<div><b>${P.length}</b><span>projects</span></div><div><b>${games}</b><span>games</span></div><div><b>${apps}</b><span>apps</span></div>`;
 const dockIds=['orbit','sms','market','lights'];
@@ -325,6 +352,10 @@ $('home').innerHTML=P.filter(p=>!dockIds.includes(p.id)).map((p,i)=>`<div style=
 $('dock').innerHTML=dockIds.map(id=>icon(P.find(p=>p.id===id))).join('');
 $('feat').innerHTML=P.filter(p=>p.feat).map(p=>`<article class="fcard"><div class="fart" style="background:${bg(p)}">${icon(p)}</div><div class="fbody"><span class="kind">${kind(p)} · Android</span><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><ul>${p.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="more" data-id="${p.id}">View details →</button></div></article>`).join('');
 
+/* roadmap board */
+$('board').innerHTML=['now','next','done'].map(st=>{const items=P.flatMap(p=>(p.rm||[]).filter(r=>r.s===st).map(r=>({p,r})));
+  return `<div class="col ${ST[st][1]}"><h3><span class="dot"></span>${ST[st][0]}<small>${items.length}</small></h3>${items.length?items.map(({p,r})=>`<button class="ritem" data-id="${p.id}">${icon(p)}<span><b>${esc(p.n)}</b>${esc(r.t)}</span></button>`).join(''):'<p class="cempty">Nothing here yet.</p>'}</div>`}).join('');
+const rmHtml=p=>p.rm&&p.rm.length?`<h4>Roadmap</h4><ol class="rm">${['now','next','done'].flatMap(st=>p.rm.filter(r=>r.s===st)).map(r=>`<li class="${ST[r.s][1]}"><span class="st">${ST[r.s][0]}</span>${esc(r.t)}</li>`).join('')}</ol>`:'';
 /* catalogue: type tabs, tag chips, search, sort */
 let f='all',q='',tag='',sort='feat';
 const TAGS=[...new Set(P.flatMap(p=>p.tags))].sort((a,b)=>a.localeCompare(b));
@@ -376,7 +407,7 @@ const setHash=h=>{try{history.replaceState(null,'',h||location.pathname+location
 const order=()=>{const v=visible();return v.some(p=>p.id===cur)?v:P};
 const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;cur=id;
   const o=order(),i=o.findIndex(x=>x.id===id),prev=o[(i-1+o.length)%o.length],next=o[(i+1)%o.length];
-  panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="row">${icon(p)}<div><h3 id="dt">${esc(p.n)}</h3><span class="kind">${kind(p)} · Android · Created by SB Labs</span></div></div><p>${esc(p.t)}</p><h4>Highlights</h4><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-top:16px">${tagsHtml(p)}</div><div class="avail"><p>Available as an Android APK on request. Source code is private.</p><div class="crow"><button class="btn dark" id="preq">Request this APK</button><button class="btn ghost" id="pshare">Copy link</button></div></div><div class="nav2"><button class="btn ghost" data-go="${prev.id}">← ${esc(prev.n)}</button><button class="btn ghost" data-go="${next.id}">${esc(next.n)} →</button></div>`;
+  panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="row">${icon(p)}<div><h3 id="dt">${esc(p.n)}</h3><span class="kind">${kind(p)} · Android · Created by SB Labs</span></div></div><p>${esc(p.t)}</p><h4>Highlights</h4><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-top:16px">${tagsHtml(p)}</div>${rmHtml(p)}<div class="avail"><p>Available as an Android APK on request. Source code is private.</p><div class="crow"><button class="btn dark" id="preq">Request this APK</button><button class="btn ghost" id="pshare">Copy link</button></div></div><div class="nav2"><button class="btn ghost" data-go="${prev.id}">← ${esc(prev.n)}</button><button class="btn ghost" data-go="${next.id}">${esc(next.n)} →</button></div>`;
   if(!sheet.classList.contains('open')){sheet.classList.add('open');document.body.style.overflow='hidden'}
   setHash('#p-'+id);
   panel.querySelector('.close').focus();panel.scrollTop=0;
