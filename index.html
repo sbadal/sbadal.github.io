@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SB Labs — Android games and apps by Shrikant Badal.">
+<title>SB Labs Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a small studio's showroom — confident and product-proud, but calm and easy to use.
+   IDEA: the studio's own launcher — every project is an app icon you can open.
+   PICTURE: a phone running an SB Labs home screen built from the real project icons.
+   COLOUR and TYPE: soft peach hero field, muted burnt-orange accent, deep ink, sun-yellow accent, white working area; Archivo + Inter.
+   LAYOUT: sticky header, hero, featured trio, filterable catalogue, about, contact, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#110b07);--alt:light-dark(#fbf5f0,#18100b);--ink:light-dark(#170d06,#fbf3ec);--muted:light-dark(#5b4a3e,#c4b0a1);
+--saf:light-dark(#c9531f,#ee8250);--onsaf:#ffffff;--hero:light-dark(#fbf1ea,#1b120c);--sun:#ffd23f;--card:light-dark(#ffffff,#1e140e);--line:light-dark(#eedfd3,#33241a);--shadow:light-dark(0 1px 2px rgba(60,25,5,.06),0 1px 2px rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;text-wrap:balance;line-height:1.08}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1180px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Archivo,sans-serif;text-decoration:none;margin-right:auto}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--saf);color:var(--onsaf);display:grid;place-items:center;font:900 13px Archivo,sans-serif;font-style:normal}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.links a:hover{color:var(--ink);background:var(--alt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.sun{background:var(--sun);color:#1a0c04}
+@media(max-width:720px){.links{display:none}}
+/* hero */
+.hero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto}
+.pill{display:inline-block;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--saf) 12%,transparent);color:var(--saf);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;letter-spacing:-.02em;line-height:1}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:33em;margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ghost{color:var(--ink)}
+.stats{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.stats b{display:block;font:900 34px/1 Archivo,sans-serif;color:var(--saf)}
+.stats span{font-size:14px}
+.phone{width:min(100%,320px);aspect-ratio:9/18.5;margin:0 auto;border-radius:44px;background:#120a05;padding:11px;box-shadow:0 34px 60px -24px rgba(60,20,0,.6),inset 0 0 0 2px #3a2a20}
+.screen{height:100%;border-radius:34px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#c8643a 0%,#6e2a12 48%,#1c0c05 100%);padding:44px 16px 16px;display:flex;flex-direction:column}
+.clock{color:#fff;font:800 50px/1 Archivo,sans-serif;text-align:center}
+.date{color:#ffe2c9;text-align:center;font-size:12.5px;margin:6px 0 22px}
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.home div{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:9.5px;text-align:center;line-height:1.15}
+.home .ic{width:100%;max-width:50px;border-radius:14px}
+.dock{margin-top:auto;display:flex;justify-content:space-around;padding:10px;border-radius:22px;background:rgba(255,255,255,.16)}
+.dock .ic{width:44px;border-radius:13px}
+.ic{aspect-ratio:1;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25)}
+.ic svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.home div{animation:pop .5s backwards}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(30px,4vw,44px)}
+.head p{color:var(--muted);max-width:36em;margin-top:10px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fcard{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.fart{height:150px;display:grid;place-items:center;position:relative}
+.fart .ic{width:88px;border-radius:26px;box-shadow:0 14px 28px -10px rgba(0,0,0,.45),inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.3)}
+.fbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fbody h3{font-size:22px}
+.fbody ul{margin:2px 0 6px;padding-left:18px;color:var(--muted);font-size:15px}
+.fbody li{margin:3px 0}
+.more{margin-top:auto;align-self:flex-start;background:none;border:0;padding:10px 0;font:600 15px Inter,sans-serif;color:var(--saf);cursor:pointer}
+.alt{background:var(--alt)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:24px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tabs button{min-height:42px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--muted);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs small{opacity:.7;font-weight:500;margin-left:4px}
+.search{position:relative;flex:1 1 240px;max-width:340px}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--muted);fill:none;stroke-width:2}
+input[type=search]{width:100%;min-height:46px;padding:0 16px 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--saf) 45%,var(--line))}
+.card .row{display:flex;gap:14px;align-items:center}
+.card .ic{width:56px;border-radius:16px;flex:none}
+.card h3{font-size:19px}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button::after{content:"";position:absolute;inset:0;border-radius:20px}
+.card h3 button:focus-visible::after{outline:3px solid var(--sun);outline-offset:2px}
+.kind{font-size:13px;color:var(--muted)}
+.card p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--alt);border:1px solid var(--line);white-space:nowrap}
+.dev{color:#b54708;background:light-dark(#fff4e5,#3a2410)!important;border-color:light-dark(#fcd9a8,#5a3a17)!important}
+.empty{grid-column:1/-1;padding:48px 20px;text-align:center;color:var(--muted)}
+.empty button{margin-top:12px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.why div{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.why b{display:block;font:800 19px Archivo,sans-serif;margin-bottom:8px}
+.why p{color:var(--muted);font-size:15px}
+.contact{background:#170d06;color:#fbf3ec}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(30px,4vw,44px);color:var(--sun)}
+.contact p{color:#d8c4b5;margin-top:12px;max-width:34em}
+.cbox{padding:24px;border-radius:20px;background:#241710;border:1px solid #3a2a20;display:flex;flex-direction:column;gap:14px}
+.cbox .lbl{font-size:13px;color:#c4b0a1}
+.cbox .em{font:600 18px Inter,sans-serif;overflow-wrap:anywhere}
+.crow{display:flex;gap:10px;flex-wrap:wrap}
+.contact .ghost{color:#fbf3ec}
+footer{padding:22px max(5vw,16px);border-top:1px solid #3a2a20;background:#170d06;color:#c4b0a1;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgba(20,8,2,.55);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
+.sheet.open{display:flex}
+.panel{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:28px;position:relative}
+@media(min-width:700px){.sheet{align-items:center}}
+.panel .row{display:flex;gap:18px;align-items:center;margin:0 44px 18px 0}
+.panel .ic{width:80px;border-radius:23px;flex:none}
+.panel h3{font-size:30px}
+.panel h4{font:600 13px Inter,sans-serif;color:var(--muted);margin:20px 0 6px}
+.panel ul{padding-left:20px;margin:0}
+.panel li{margin:6px 0}
+.close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--alt);color:var(--ink);font-size:22px;cursor:pointer}
+.avail{margin-top:22px;padding:16px;border-radius:16px;background:var(--alt);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.avail p{font-size:15px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.show{opacity:1}
+@media(max-width:900px){.feat,.why{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}.fart{height:120px}}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,280px)}.hero .ctas .btn{flex:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="top"><div class="hbar">
+  <a class="logo" href="#top"><i>SB</i>SB Labs</a>
+  <nav class="links" aria-label="Sections"><a href="#featured">Featured</a><a href="#work">All work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn dark" href="#contact">Get in touch</a>
+</div></header>
+
+<section class="hero band" id="top">
+  <div class="hgrid">
+    <div>
+      <span class="pill">Independent Android studio · India</span>
+      <h1>Android games and apps, made in India.</h1>
+      <p class="lead">SB Labs is the studio of Shrikant Badal. It makes games rooted in Indian streets and stories, and everyday apps that go further than the ones they replace.</p>
+      <div class="ctas"><a class="btn dark" href="#work">Browse projects</a><a class="btn ghost" href="#contact">Request an APK</a></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="screen">
+      <div class="clock" id="clock">10:42</div><div class="date">Orbit · SB Labs launcher</div>
+      <div class="home" id="home"></div>
+      <div class="dock" id="dock"></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="featured"><div class="wrap">
+  <div class="head"><div><h2>Featured projects</h2><p>Three projects that show the range of the studio: an open-world game, a fighter, and a launcher.</p></div></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap">
+  <div class="head"><div><h2>All work</h2><p>Every game and app from SB Labs. Filter, search, or open any project for details.</p></div></div>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Filter projects" id="tabs"></div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search games and apps" aria-label="Search projects"></label>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
+  <div class="head"><div><h2>About SB Labs</h2><p>A one-person studio run by Shrikant Badal, who brings more than 15 years of work in big data, cloud and AI/ML to every build.</p></div></div>
+  <div class="why">
+    <div><b>Built for Android</b><p>Every project ships as a native-feeling Android app, tested on real devices before release.</p></div>
+    <div><b>Rooted in India</b><p>Pune streets, Vastu and Panchang, FDA inspections: ideas drawn from everyday Indian life.</p></div>
+    <div><b>Closed source</b><p>Source code stays private. Builds are shared as APKs on request or through app stores.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div><h2>Want to try a build?</h2><p>Write in to request an APK, report feedback, or talk about a collaboration. Mention the project you're interested in.</p></div>
+  <div class="cbox">
+    <span class="lbl">Email</span>
+    <span class="em" id="em">shribadal@gmail.com</span>
+    <div class="crow"><button class="btn sun" id="copy">Copy email</button><a class="btn ghost" href="mailto:shribadal@gmail.com?subject=SB%20Labs">Open mail app</a></div>
+    <a class="btn ghost" href="https://github.com/sbadal">GitHub · sbadal</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Created by SB Labs · Creator Shrikant Badal</span><span>© <span id="yr">2026</span> SB Labs. All rights reserved.</span></div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const EMAIL='shribadal@gmail.com';
+const G={
+flame:'<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+run:'<circle cx="14" cy="4.5" r="1.8"/><path d="M8 21l3-6 3 2v5M6 12l3-4h4l3 4 3 1M11 8l-1 6"/>',
+car:'<path d="M3 15v-3l2-5h14l2 5v3zM3 15v3h3v-3M18 15v3h3v-3"/><circle cx="7.5" cy="12.5" r=".5"/><circle cx="16.5" cy="12.5" r=".5"/>',
+stamp:'<path d="M9 3h6v6l3 3H6l3-3zM5 15h14v3H5zM4 21h16"/>',
+sword:'<path d="M14 4h6v6L9 21l-6-6zM7 13l4 4M5 17l2 2"/>',
+castle:'<path d="M4 21V8h3v3h3V8h4v3h3V8h3v13zM10 21v-5h4v5"/>',
+orbit:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-25 12 12)"/>',
+lotus:'<path d="M12 5c2 3 2 7 0 11-2-4-2-8 0-11zM12 16c-3 0-7-2-8-6 4 0 6 2 8 6zM12 16c3 0 7-2 8-6-4 0-6 2-8 6zM5 19h14"/>',
+wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 11.2L3.5 10M14.4 11.2l6.1-1.2"/>',
+chart:'<path d="M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',
+loop:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/><path d="M10 9l5 3-5 3z"/>',
+chat:'<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/>'
+};
+const P=[
+{id:'emberhold',n:'Emberhold',k:'game',g:'flame',c:['#ff7a18','#c2185b'],t:'The studio’s flagship game, grown out of EmberRaid and rebuilt to run as a web game inside an Android app.',f:['Evolved from the original EmberRaid while keeping its core gameplay','Rebuilt as a web game, shipped as an Android APK','Stable, crash-free builds since version 50'],tags:['Action','Web engine']},
+{id:'kairio',n:'Kairio',k:'game',g:'star',c:['#00b4d8','#5a2ca0'],t:'An arcade game rebuilt with upgraded graphics and features.',f:['Enhanced visuals and gameplay over the first release','Its upgrade became the template for the studio’s other games'],tags:['Arcade']},
+{id:'desirush',n:'Desi Rush',k:'game',g:'run',c:['#ffb703','#e85d04'],t:'An endless runner through busy Indian streets.',f:['Dodge, dash and weave through Indian street life','Built to look good and play fast on any phone'],tags:['Endless runner']},
+{id:'puneribhau',n:'Puneri Bhau',k:'game',g:'car',c:['#ef233c','#2b2d42'],t:'An open-world game set on the streets of Pune.',f:['Free-roam Pune with buildings you can enter, each with activities','Start with your own bungalow and a sports car','Buy property and build across the city','Ride the Pune Metro','Simple, friendly touch controls'],tags:['Open world','Pune'],feat:1},
+{id:'chaapamaaro',n:'Chaapa Maaro',k:'game',g:'stamp',c:['#2a9d8f','#1d3557'],t:'Play a food and drug inspector raiding shops, stalls and restaurants.',f:['Inspired by the work of FDA Maharashtra','Inspect sellers against food and drug quality standards','Revoke the licences of vendors who fail'],tags:['Simulation','Original idea']},
+{id:'rann',n:'Rann',k:'game',g:'sword',c:['#6a040f','#141414'],t:'A one-on-one fighting game with a large roster of detailed fighters.',f:['12 to 14 playable characters','Detailed, atmospheric graphics','Online multiplayer in development'],tags:['Fighting','Multiplayer'],dev:'Multiplayer in development',feat:1},
+{id:'bastionbash',n:'Bastion Bash',k:'game',g:'castle',c:['#8d6e63','#3e2723'],t:'A physics castle smasher: aim, launch, and bring the walls down.',f:['Satisfying physics destruction','Characters, sounds and bright cartoon graphics'],tags:['Physics','Casual']},
+{id:'orbit',n:'Orbit Launcher',k:'app',g:'orbit',c:['#3a0ca3','#f72585'],t:'A home-screen launcher with Vastu, Panchang, AI and one-handed controls.',f:['Built-in Vastu and Panchang','Smooth, modern animation engine','AI features on the home screen','Thumb Portal for one-handed reach','Custom-designed dialogs throughout'],tags:['Launcher','AI','Panchang'],feat:1},
+{id:'aether',n:'Aether Launcher',k:'app',g:'lotus',c:['#4285f4','#34a853'],t:'A premium launcher with a glowing dock and a lotus that blooms beside the clock.',f:['Animated dock glow','A lotus that blooms beside the home-screen clock','A polished, premium home screen'],tags:['Launcher','Premium']},
+{id:'aethercar',n:'Aether Car Launcher',k:'app',g:'wheel',c:['#455a64','#0d1b2a'],t:'A launcher designed for Android car head units.',f:['Big, glanceable home screen for the dashboard','Android Auto in a side window when a phone connects (in development)'],tags:['Car','Head unit'],dev:'Upgrade in development'},
+{id:'market',n:'Aether Market Research',k:'app',g:'chart',c:['#00a86b','#0b3d2e'],t:'A stock research app built around an animated world market map.',f:['Animated world market map, the app’s signature view','In-depth stock research tools','Combines the standalone Aether Market app in one place'],tags:['Finance','Research']},
+{id:'shodasha',n:'Shodasha Vastu',k:'app',g:'compass',c:['#e9a23b','#9c2c13'],t:'Advanced 16-zone Mahavastu analysis for your home.',f:['Built on the 16-zone principles of Mahavastu','Zone-by-zone analysis and guidance'],tags:['Vastu','Home']},
+{id:'rewire',n:'Rewire',k:'app',g:'loop',c:['#7209b7','#240046'],t:'Count, limit and block reels and shorts to take back your attention.',f:['Tracks how many reels and shorts you watch','Blocks short-video feeds when you hit your limit','Detailed controls and insights'],tags:['Digital wellbeing']},
+{id:'sms',n:'Aether SMS',k:'app',g:'chat',c:['#0077b6','#023e8a'],t:'A smart SMS inbox that sorts and organises your messages.',f:['Automatically separates personal, transactional and promotional texts','Extra organising tools beyond a standard SMS app'],tags:['Messaging','Productivity']},
+{id:'lights',n:'Aether Lights',k:'app',g:'bulb',c:['#ffbe0b','#fb5607'],t:'Control any Wi-Fi smart bulb on your home network from one app.',f:['Works locally with bulbs from many brands','A map of where each device sits relative to your router','Tap any device to see everything it can do'],tags:['Smart home','Local control']}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const bg=p=>`linear-gradient(145deg,${p.c[0]},${p.c[1]})`;
+const icon=p=>`<span class="ic" style="background:${bg(p)}"><svg viewBox="0 0 24 24">${G[p.g]}</svg></span>`;
+const kind=p=>p.k==='game'?'Game':'App';
+const games=P.filter(p=>p.k==='game').length,apps=P.length-games;
+$('stats').innerHTML=`<div><b>${P.length}</b><span>projects</span></div><div><b>${games}</b><span>games</span></div><div><b>${apps}</b><span>apps</span></div>`;
+const dockIds=['orbit','sms','market','lights'];
+$('home').innerHTML=P.filter(p=>!dockIds.includes(p.id)).map((p,i)=>`<div style="animation-delay:${i*40}ms">${icon(p)}${esc(p.n.replace('Aether ','').replace(' Launcher',''))}</div>`).join('');
+$('dock').innerHTML=dockIds.map(id=>icon(P.find(p=>p.id===id))).join('');
+$('feat').innerHTML=P.filter(p=>p.feat).map(p=>`<article class="fcard"><div class="fart" style="background:${bg(p)}">${icon(p)}</div><div class="fbody"><span class="kind">${kind(p)} · Android</span><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><ul>${p.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="more" data-id="${p.id}">View details →</button></div></article>`).join('');
+let f='all',q='';
+const T=[['all','All',P.length],['game','Games',games],['app','Apps',apps]];
+const drawTabs=()=>{$('tabs').innerHTML=T.map(([v,l,n])=>`<button data-f="${v}" aria-pressed="${f===v}">${l}<small>${n}</small></button>`).join('')};
+const render=()=>{
+  const list=P.filter(p=>(f==='all'||p.k===f)&&(p.n+' '+p.t+' '+p.tags.join(' ')).toLowerCase().includes(q));
+  $('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="row">${icon(p)}<div><h3><button data-id="${p.id}">${esc(p.n)}</button></h3><span class="kind">${kind(p)} · Android</span></div></div><p>${esc(p.t)}</p><div class="tags">${p.dev?`<span class="dev">${esc(p.dev)}</span>`:''}${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join(''):`<div class="empty">No projects match “${esc(q)}”.<br><button class="btn ghost" id="clr">Clear search</button></div>`;
+};
+drawTabs();render();
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;drawTabs();render()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('grid').addEventListener('click',e=>{if(e.target.id==='clr'){$('q').value='';q='';render();$('q').focus()}});
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
+const copy=async()=>{try{await navigator.clipboard.writeText(EMAIL);toast('Email copied')}catch(err){toast('Copy failed: '+EMAIL)}};
+$('copy').addEventListener('click',copy);
+const sheet=$('sheet'),panel=$('panel');let last=null;
+const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;
+  const subj=encodeURIComponent('APK request: '+p.n);
+  panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="row">${icon(p)}<div><h3 id="dt">${esc(p.n)}</h3><span class="kind">${kind(p)} · Android · Created by SB Labs</span></div></div><p>${esc(p.t)}</p><h4>Highlights</h4><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-top:16px">${p.dev?`<span class="dev">${esc(p.dev)}</span>`:''}${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="avail"><p>Available as an Android APK on request. Source code is private.</p><div class="crow"><a class="btn dark" href="mailto:${EMAIL}?subject=${subj}">Request this APK</a><button class="btn ghost" id="pcopy">Copy email</button></div></div>`;
+  sheet.classList.add('open');document.body.style.overflow='hidden';
+  panel.querySelector('.close').addEventListener('click',close);$('pcopy').addEventListener('click',copy);
+  panel.querySelector('.close').focus();
+};
+const close=()=>{sheet.classList.remove('open');document.body.style.overflow='';if(last)last.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!sheet.contains(b)){last=b;open(b.dataset.id)}});
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});
+const ck=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false})};
+ck();setInterval(ck,30000);
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
