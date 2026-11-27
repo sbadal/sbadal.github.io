@@ -3,298 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SB Labs — Android games and apps by Shrikant Badal.">
 <title>SB Labs Portfolio</title>
+<meta name="description" content="SB Labs is an independent Android studio by Shrikant Badal, making games and everyday apps.">
 <meta property="og:title" content="SB Labs — Android games and apps">
-<meta property="og:description" content="Games and apps by Shrikant Badal. Browse the projects and request an APK.">
+<meta property="og:description" content="Games and apps by Shrikant Badal. Browse the projects, follow the roadmap, and request an APK.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sbadal.github.io/">
-<meta name="theme-color" content="#c9531f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c9531f'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='900' font-size='24' text-anchor='middle' fill='white'%3ESB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#14100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2314100d'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23e07a45' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='white'%3ESB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a small studio's showroom — confident and product-proud, but calm and easy to use.
-   IDEA: the studio's own launcher — every project is an app icon you can open.
-   PICTURE: a phone running an SB Labs home screen built from the real project icons.
-   COLOUR and TYPE: soft peach hero field, muted burnt-orange accent, deep ink, sun-yellow accent, white working area; Archivo + Inter.
-   LAYOUT: sticky header, hero, featured trio, filterable catalogue, about, contact, footer. */
+/* VOICE: a confident independent studio — quiet, precise, product-proud; colour comes from the projects themselves.
+   IDEA: a solar system. The SB Labs mark is the sun; every game and app is a planet on its orbit (a nod to Orbit Launcher).
+   PICTURE: a live orbit diagram in the hero; tap any planet to open the project. Spotlight art panels reuse each project's colours.
+   COLOUR and TYPE: white and warm paper, near-black ink, one muted burnt-orange accent; Sora for display, Inter for text.
+   LAYOUT: sticky header, hero + orbit, spotlight rows, catalogue, roadmap board, studio facts, install + FAQ, dark contact, footer. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#110b07);--alt:light-dark(#fbf5f0,#18100b);--ink:light-dark(#170d06,#fbf3ec);--muted:light-dark(#5b4a3e,#c4b0a1);
---saf:light-dark(#c9531f,#ee8250);--onsaf:#ffffff;--hero:light-dark(#fbf1ea,#1b120c);--sun:#ffd23f;--card:light-dark(#ffffff,#1e140e);--line:light-dark(#eedfd3,#33241a);--shadow:light-dark(0 1px 2px rgba(60,25,5,.06),0 1px 2px rgba(0,0,0,.4))}
+--bg:light-dark(#ffffff,#0f0c0a);--paper:light-dark(#f7f3ef,#16110d);--card:light-dark(#ffffff,#1b1511);
+--ink:light-dark(#14100d,#f5f0ea);--muted:light-dark(#62574f,#b8aca2);--line:light-dark(#e8e0d8,#2a221c);--line2:light-dark(#d9cdc2,#3a2f27);
+--acc:light-dark(#c4541f,#ec8a5a);--accsoft:light-dark(#fbeadf,#2c1a10);--night:#14100d;
+--shadow:0 1px 2px light-dark(rgba(40,20,5,.05),rgba(0,0,0,.4)),0 12px 32px -18px light-dark(rgba(40,20,5,.25),rgba(0,0,0,.7))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;text-wrap:balance;line-height:1.08}
-p{margin:0}
-a{color:inherit}
-.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;text-wrap:balance;line-height:1.08;font-weight:700;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.paper{background:var(--paper)}
 .wrap{max-width:1180px;margin:0 auto}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
-.skip:focus{left:8px}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-/* header */
-header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hbar{max-width:1180px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font:800 19px Archivo,sans-serif;text-decoration:none;margin-right:auto}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--saf);color:var(--onsaf);display:grid;place-items:center;font:900 13px Archivo,sans-serif;font-style:normal}
-.links{display:flex;gap:4px;flex-wrap:wrap}
-.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--muted)}
-.links a:hover{color:var(--ink);background:var(--alt)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
 .btn.dark{background:var(--ink);color:var(--bg)}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.btn.sun{background:var(--sun);color:#1a0c04}
-@media(max-width:720px){.links{display:none}}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line2)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.crow{display:flex;gap:10px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:14px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sh h2{font-size:clamp(32px,4.4vw,48px)}
+.sh p{color:var(--muted);max-width:38em;margin-top:12px;font-size:17px}
+.mut{color:var(--muted);font-size:14px}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1180px;margin:0 auto;padding:12px max(5vw,18px);display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Sora,sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;position:relative;font:700 12px Sora,sans-serif}
+.mark::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid var(--acc)}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.links a:hover{color:var(--ink);background:var(--paper)}
+.hbar .btn{min-height:42px;padding:0 18px}
+@media(max-width:860px){.links{display:none}}
 /* hero */
-.hero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto}
-.pill{display:inline-block;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--saf) 12%,transparent);color:var(--saf);margin-bottom:18px}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;letter-spacing:-.02em;line-height:1}
-.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:33em;margin:20px 0 28px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .ghost{color:var(--ink)}
-.stats{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.stats b{display:block;font:900 34px/1 Archivo,sans-serif;color:var(--saf)}
-.stats span{font-size:14px}
-.phone{width:min(100%,320px);aspect-ratio:9/18.5;margin:0 auto;border-radius:44px;background:#120a05;padding:11px;box-shadow:0 34px 60px -24px rgba(60,20,0,.6),inset 0 0 0 2px #3a2a20}
-.screen{height:100%;border-radius:34px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#c8643a 0%,#6e2a12 48%,#1c0c05 100%);padding:44px 16px 16px;display:flex;flex-direction:column}
-.clock{color:#fff;font:800 50px/1 Archivo,sans-serif;text-align:center}
-.date{color:#ffe2c9;text-align:center;font-size:12.5px;margin:6px 0 22px}
-.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
-.home div{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:9.5px;text-align:center;line-height:1.15}
-.home .ic{width:100%;max-width:50px;border-radius:14px}
-.dock{margin-top:auto;display:flex;justify-content:space-around;padding:10px;border-radius:22px;background:rgba(255,255,255,.16)}
-.dock .ic{width:44px;border-radius:13px}
-.ic{aspect-ratio:1;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25)}
+.hero{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(40px,5.6vw,66px);letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:32em;margin:22px 0 30px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line2)}
+.facts div{padding:18px 16px 0 0}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line2)}
+.facts b{display:block;font:700 clamp(28px,3.4vw,38px)/1 Sora,sans-serif;letter-spacing:-.03em}
+.facts span{font-size:14px;color:var(--muted)}
+.orbit{container-type:inline-size;position:relative;width:min(100%,540px);aspect-ratio:1;margin:0 auto}
+.orbit::before{content:"";pointer-events:none;position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,var(--accsoft),transparent)}
+.ring{position:absolute;left:50%;top:50%;pointer-events:none;border:1px dashed var(--line2);border-radius:50%;transform:translate(-50%,-50%)}
+.r0{width:38cqw;height:38cqw}.r1{width:64cqw;height:64cqw}.r2{width:90cqw;height:90cqw}
+.core{position:absolute;left:50%;top:50%;width:20cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:30%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 5.6cqw Sora,sans-serif;box-shadow:0 20px 40px -16px rgba(20,10,4,.55)}
+.core::after{content:"";position:absolute;inset:14%;border-radius:50%;border:.5cqw solid var(--acc)}
+.spin{position:absolute;inset:0;pointer-events:none;animation:spin var(--d) linear infinite}
+.s0{--d:70s}.s1{--d:100s;animation-direction:reverse}.s2{--d:140s}
+.sat{position:absolute;left:50%;top:50%;width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}
+.ob{all:unset;pointer-events:auto;display:block;width:100%;aspect-ratio:1;border-radius:28%;cursor:pointer;animation:spin var(--d) linear infinite reverse;transition:scale .2s}
+.s1 .ob{animation-direction:normal}
+.ob:hover{scale:1.12}
+.ob:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ob .ic{width:100%;border-radius:28%;box-shadow:0 10px 18px -10px rgba(0,0,0,.55),inset 0 -2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.3)}
+.orbit:hover .spin,.orbit:hover .ob,.orbit:focus-within .spin,.orbit:focus-within .ob{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ohint{text-align:center;margin-top:10px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.ob{animation:none}}
+.ic{aspect-ratio:1;display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.28)}
 .ic svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:no-preference){.home div{animation:pop .5s backwards}}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* sections */
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.head h2{font-size:clamp(30px,4vw,44px)}
-.head p{color:var(--muted);max-width:36em;margin-top:10px}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.fcard{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.fart{height:150px;display:grid;place-items:center;position:relative}
-.fart .ic{width:88px;border-radius:26px;box-shadow:0 14px 28px -10px rgba(0,0,0,.45),inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.3)}
-.fbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.fbody h3{font-size:22px}
-.fbody ul{margin:2px 0 6px;padding-left:18px;color:var(--muted);font-size:15px}
-.fbody li{margin:3px 0}
-.more{margin-top:auto;align-self:flex-start;background:none;border:0;padding:10px 0;font:600 15px Inter,sans-serif;color:var(--saf);cursor:pointer}
-.alt{background:var(--alt)}
-.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:24px}
+/* spotlight */
+.spots{display:grid;gap:clamp(40px,6vw,80px)}
+.spot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.spot:nth-child(even) .art{order:2}
+.art{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow)}
+.art::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.09) 0 1px,transparent 1px 46px)}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 30% 20%,rgba(255,255,255,.22),transparent 60%)}
+.art .ghost{position:absolute;right:-8%;bottom:-14%;width:62%;opacity:.16}
+.art .ghost svg{width:100%;height:auto;fill:none;stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.art .ic{position:relative;z-index:1;width:clamp(96px,22%,150px);border-radius:28%;box-shadow:0 26px 50px -18px rgba(0,0,0,.6),inset 0 -3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.35)}
+.art .alabel{position:absolute;left:22px;bottom:18px;z-index:1;color:#fff;font:600 14px Inter,sans-serif;opacity:.9}
+.stext h3{font-size:clamp(30px,3.8vw,42px)}
+.stext .d{color:var(--muted);font-size:17px;margin:14px 0 20px;max-width:34em}
+.checks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--accsoft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4541f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.rmnote{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:14.5px;margin-bottom:22px}
+.rmnote b{color:var(--c);font-weight:600;white-space:nowrap}
+/* catalogue */
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
 .tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .tabs button{min-height:42px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--muted);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tabs small{opacity:.7;font-weight:500;margin-left:4px}
-.search{position:relative;flex:1 1 240px;max-width:340px}
+.tabs small{opacity:.65;font-weight:500;margin-left:5px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 320px;justify-content:flex-end}
+.search{position:relative;flex:1 1 220px;max-width:320px}
 .search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--muted);fill:none;stroke-width:2}
-input[type=search]{width:100%;min-height:46px;padding:0 16px 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--saf) 45%,var(--line))}
+input[type=search],select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+input[type=search]{padding:0 16px 0 42px}
+select{width:auto;padding:0 14px;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.count{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line2)}
 .card .row{display:flex;gap:14px;align-items:center}
-.card .ic{width:56px;border-radius:16px;flex:none}
-.card h3{font-size:19px}
+.card .ic{width:54px;border-radius:16px;flex:none}
+.card h3{font-size:18px;letter-spacing:-.01em}
 .card h3 button{all:unset;cursor:pointer}
 .card h3 button::after{content:"";position:absolute;inset:0;border-radius:20px}
-.card h3 button:focus-visible::after{outline:3px solid var(--sun);outline-offset:2px}
+.card h3 button:focus-visible::after{outline:3px solid var(--acc);outline-offset:2px}
 .kind{font-size:13px;color:var(--muted)}
 .card p{color:var(--muted);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tags span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--alt);border:1px solid var(--line);white-space:nowrap}
-.dev{color:#b54708;background:light-dark(#fff4e5,#3a2410)!important;border-color:light-dark(#fcd9a8,#5a3a17)!important}
+.tags span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.tags .rmtag{color:var(--acc);background:var(--accsoft);border-color:transparent}
+.dev{color:light-dark(#9a4a05,#f5b073)}
 .empty{grid-column:1/-1;padding:48px 20px;text-align:center;color:var(--muted)}
-.empty button{margin-top:12px}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.why div{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.why b{display:block;font:800 19px Archivo,sans-serif;margin-bottom:8px}
-.why p{color:var(--muted);font-size:15px}
-.contact{background:#170d06;color:#fbf3ec}
-.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
-.contact h2{font-size:clamp(30px,4vw,44px);color:var(--sun)}
-.contact p{color:#d8c4b5;margin-top:12px;max-width:34em}
-.cbox{padding:24px;border-radius:20px;background:#241710;border:1px solid #3a2a20;display:flex;flex-direction:column;gap:14px}
-.cbox .lbl{font-size:13px;color:#c4b0a1}
-.cbox .em{font:600 18px Inter,sans-serif;overflow-wrap:anywhere}
-.crow{display:flex;gap:10px;flex-wrap:wrap}
-.contact .ghost{color:#fbf3ec}
-footer{padding:22px max(5vw,16px);border-top:1px solid #3a2a20;background:#170d06;color:#c4b0a1;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* catalogue tools */
-.tools{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 320px;justify-content:flex-end}
-select{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;cursor:pointer}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}
-.chips button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.chips button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#fff}
-.count{font-size:14px;color:var(--muted);margin-bottom:14px}
-/* install + faq */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;margin:0 0 48px;padding:0;list-style:none}
-.steps li{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--saf) 14%,transparent);color:var(--saf);font:800 16px Archivo,sans-serif;margin-bottom:12px}
-.steps b{display:block;font:700 17px Archivo,sans-serif;margin-bottom:6px}
-.steps p{color:var(--muted);font-size:15px}
-.faqh{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font:600 17px Inter,sans-serif;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--saf)}
-.faq details[open] summary::after{content:"\2013"}
-.faq p{color:var(--muted);padding:0 0 18px;max-width:62em}
-/* request form */
-.form label{display:grid;gap:6px;font-size:14px;color:#d8c4b5}
-.form input:not([type=checkbox]),.form textarea{width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #3a2a20;background:#170d06;color:#fbf3ec;font:16px Inter,sans-serif}
-.form textarea{min-height:92px;resize:vertical}
-.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.picks label{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #3a2a20;font-size:13.5px;color:#fbf3ec;cursor:pointer}
-.picks label:has(input:checked){background:#3a2414;border-color:var(--sun)}
-.picks input{width:16px;height:16px;margin:0;accent-color:var(--sun)}
-.err{color:#ffb4a2;font-size:14px;min-height:1.3em;margin:0}
-.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-.nav2 .btn{flex:1 1 180px;overflow:hidden;text-overflow:ellipsis}
-.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.totop.show{opacity:1;pointer-events:auto}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.tools{justify-content:stretch}.tools select,.tools .search{flex:1 1 100%;max-width:none}}
+.empty .btn{margin-top:14px}
 /* roadmap */
-.st-now{--c:light-dark(#b54708,#f5a15a)}.st-next{--c:light-dark(#1d64b0,#7fb2f0)}.st-done{--c:light-dark(#1a7f4b,#6fd39d)}
+.st-now{--c:light-dark(#b54708,#f5a15a)}.st-next{--c:light-dark(#1d64b0,#82b4f0)}.st-done{--c:light-dark(#1a7f4b,#6fd39d)}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-.col{padding:18px;border-radius:20px;background:var(--alt);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.col h3{font-size:18px;display:flex;align-items:center;gap:9px;margin-bottom:4px}
-.col h3 small{margin-left:auto;font:500 13px Inter,sans-serif;color:var(--muted)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.ritem{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.45;color:var(--muted);transition:border-color .2s}
-.ritem:hover{border-color:color-mix(in srgb,var(--saf) 45%,var(--line))}
-.ritem:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.col{padding:18px;border-radius:22px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.col h3{font-size:17px;display:flex;align-items:center;gap:9px;margin:2px 2px 6px;letter-spacing:-.01em}
+.col h3 small{margin-left:auto;font:600 12.5px Inter,sans-serif;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.ritem{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.45;color:var(--muted);transition:border-color .2s,box-shadow .2s}
+.ritem:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+.ritem:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ritem .ic{width:38px;border-radius:11px;flex:none}
 .ritem b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.cempty{font-size:14px;color:var(--muted);padding:8px 2px}
-.rm{list-style:none;padding:0;margin:4px 0 0 6px;border-left:2px solid var(--line)}
+.cempty{font-size:14px;color:var(--muted);padding:8px 4px}
+.rm{list-style:none;padding:0;margin:6px 0 0 6px;border-left:2px solid var(--line)}
 .rm li{position:relative;padding:2px 0 14px 20px}
 .rm li:last-child{padding-bottom:2px}
 .rm li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
 .rm .st{display:block;font:600 12.5px Inter,sans-serif;color:var(--c)}
-.tags .rmtag{color:var(--saf);border-color:color-mix(in srgb,var(--saf) 35%,var(--line))}
-@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.agrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.agrid .big{font:600 clamp(22px,2.4vw,28px)/1.35 Sora,sans-serif;letter-spacing:-.015em;margin-bottom:18px;text-wrap:pretty}
+.agrid .body{color:var(--muted);font-size:17px}
+dl.sheetfacts{margin:0;border-top:1px solid var(--line2)}
+dl.sheetfacts div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line2)}
+dl.sheetfacts dt{color:var(--muted);font-size:14px}
+dl.sheetfacts dd{margin:0;font-weight:500}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.princ div{padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.princ svg{width:28px;height:28px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.princ b{display:block;font:600 18px Sora,sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+.princ p{color:var(--muted);font-size:15px}
+/* install + faq */
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 26px 56px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 15px Sora,sans-serif}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:44px;bottom:6px;width:2px;background:var(--line2)}
+.steps b{display:block;font:600 17px Sora,sans-serif;letter-spacing:-.01em;margin:6px 0 4px}
+.steps p{color:var(--muted);font-size:15px}
+.faq h3{font-size:22px;margin-bottom:6px}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{cursor:pointer;font:600 16.5px Inter,sans-serif;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 Inter,sans-serif;color:var(--acc);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--muted);padding:0 0 18px;font-size:15.5px}
+/* contact */
+.contact{background:var(--night);color:#f5f0ea}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact .eyebrow{color:#ec8a5a}
+.contact h2{font-size:clamp(34px,4.6vw,52px)}
+.contact .cp{color:#c9bcb1;margin-top:16px;font-size:17px;max-width:30em}
+.mail{margin-top:30px;padding:22px;border-radius:20px;border:1px solid #2f2620;background:#1b1511}
+.mail .lbl{font-size:13px;color:#a99a8e}
+.mail .em{display:block;font:600 20px Sora,sans-serif;margin:4px 0 16px;overflow-wrap:anywhere}
+.contact .btn.line{box-shadow:inset 0 0 0 1.5px #4a3c32;color:#f5f0ea}
+.contact .btn.line:hover{box-shadow:inset 0 0 0 1.5px #f5f0ea}
+.form{padding:26px;border-radius:24px;background:#f5f0ea;color:#14100d;display:grid;gap:16px}
+.form h3{font-size:22px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.form input:not([type=checkbox]),.form textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #ddd2c7;background:#fff;color:#14100d;font:16px Inter,sans-serif}
+.form textarea{min-height:96px;resize:vertical}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.picks label{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #ddd2c7;background:#fff;font-size:13.5px;cursor:pointer;font-weight:400}
+.picks label:has(input:checked){background:#fbeadf;border-color:#c4541f}
+.picks input{width:16px;height:16px;margin:0;accent-color:#c4541f}
+.lbl2{font-size:14px;font-weight:500}
+.err{color:#b42318;font-size:14px;min-height:1.3em}
+.form .btn.dark{background:#14100d;color:#fff}
+.form .btn.line{box-shadow:inset 0 0 0 1.5px #cfc2b6;color:#14100d}
+footer{background:var(--night);color:#a99a8e;border-top:1px solid #2a221c;padding:26px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#f5f0ea;margin:0;font-size:16px}
+footer .mark{background:#f5f0ea;color:#14100d}
 /* sheet */
-.sheet{position:fixed;inset:0;background:rgba(20,8,2,.55);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
+.sheet{position:fixed;inset:0;background:rgba(15,10,6,.55);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:40;padding:12px}
 .sheet.open{display:flex}
-.panel{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:28px;position:relative}
+.panel{width:min(640px,100%);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:28px;position:relative;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
 @media(min-width:700px){.sheet{align-items:center}}
-.panel .row{display:flex;gap:18px;align-items:center;margin:0 44px 18px 0}
-.panel .ic{width:80px;border-radius:23px;flex:none}
-.panel h3{font-size:30px}
-.panel h4{font:600 13px Inter,sans-serif;color:var(--muted);margin:20px 0 6px}
-.panel ul{padding-left:20px;margin:0}
-.panel li{margin:6px 0}
-.close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--alt);color:var(--ink);font-size:22px;cursor:pointer}
-.avail{margin-top:22px;padding:16px;border-radius:16px;background:var(--alt);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.phead{padding:28px 28px 22px;color:#fff;position:relative;overflow:hidden}
+.phead::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 85% 30%,rgba(255,255,255,.1) 0 1px,transparent 1px 34px)}
+.phead .row{position:relative;display:flex;gap:18px;align-items:center;margin-right:44px}
+.phead .ic{width:76px;border-radius:22px;flex:none;box-shadow:0 14px 26px -10px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.35)}
+.phead h3{font-size:30px}
+.phead .kind{color:rgba(255,255,255,.85)}
+.pbody{padding:24px 28px 28px}
+.pbody h4{font:600 13px Inter,sans-serif;color:var(--muted);margin:22px 0 8px}
+.pbody ul{padding-left:20px;margin:0}.pbody li{margin:6px 0}
+.close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.avail{margin-top:24px;padding:18px;border-radius:16px;background:var(--paper);border:1px solid var(--line);display:grid;gap:12px}
 .avail p{font-size:15px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.nav2 .btn{flex:1 1 180px;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 .toast.show{opacity:1}
-@media(max-width:900px){.feat,.why{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}.fart{height:120px}}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,280px)}.hero .ctas .btn{flex:1}}
+.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15;box-shadow:var(--shadow)}
+.totop.show{opacity:1;pointer-events:auto}
+@media(max-width:900px){.board,.princ{grid-template-columns:minmax(0,1fr)}.agrid,.igrid,.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.spot{grid-template-columns:minmax(0,1fr)}.spot:nth-child(even) .art{order:0}.orbit{width:min(100%,420px)}}
+@media(max-width:520px){.tools{justify-content:stretch}.tools select,.search{flex:1 1 100%;max-width:none;width:100%}.facts div+div{padding-left:12px}dl.sheetfacts div{grid-template-columns:minmax(0,1fr);gap:2px}.hero .crow .btn{flex:1}.phead h3{font-size:24px}.phead .ic{width:60px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 <header class="top"><div class="hbar">
-  <a class="logo" href="#top"><i>SB</i>SB Labs</a>
-  <nav class="links" aria-label="Sections"><a href="#featured">Featured</a><a href="#work">All work</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#install">Install</a><a href="#contact">Contact</a></nav>
-  <a class="btn dark" href="#contact">Get in touch</a>
+  <a class="logo" href="#top"><span class="mark">SB</span>SB Labs</a>
+  <nav class="links" aria-label="Sections"><a href="#featured">Featured</a><a href="#work">Work</a><a href="#roadmap">Roadmap</a><a href="#about">Studio</a><a href="#install">Install</a></nav>
+  <a class="btn dark" href="#contact">Request an APK</a>
 </div></header>
 
 <section class="hero band" id="top">
   <div class="hgrid">
     <div>
-      <span class="pill">Independent Android studio · India</span>
-      <h1>Android games and apps, made in India.</h1>
-      <p class="lead">SB Labs is the studio of Shrikant Badal. It makes games rooted in Indian streets and stories, and everyday apps that go further than the ones they replace.</p>
-      <div class="ctas"><a class="btn dark" href="#work">Browse projects</a><a class="btn ghost" href="#contact">Request an APK</a></div>
-      <div class="stats" id="stats"></div>
+      <span class="eyebrow">Independent Android studio · India</span>
+      <h1>Games and apps that orbit everyday India.</h1>
+      <p class="lead">SB Labs is the studio of Shrikant Badal. It builds games set in Indian streets and stories, and home-screen apps that go further than the ones they replace.</p>
+      <div class="crow"><a class="btn dark" href="#work">Explore the work</a><a class="btn line" href="#roadmap">See the roadmap</a></div>
+      <div class="facts" id="facts"></div>
     </div>
-    <div class="phone" aria-hidden="true"><div class="screen">
-      <div class="clock" id="clock">10:42</div><div class="date">Orbit · SB Labs launcher</div>
-      <div class="home" id="home"></div>
-      <div class="dock" id="dock"></div>
-    </div></div>
+    <div>
+      <div class="orbit" id="orbit"><div class="core" aria-hidden="true">SB</div></div>
+      <p class="ohint mut">Every planet is a project. Tap one to open it.</p>
+    </div>
   </div>
 </section>
 
 <section class="band" id="featured"><div class="wrap">
-  <div class="head"><div><h2>Featured projects</h2><p>Three projects that show the range of the studio: an open-world game, a fighter, and a launcher.</p></div></div>
-  <div class="feat" id="feat"></div>
+  <div class="sh"><div><span class="eyebrow">Spotlight</span><h2>Three projects, three worlds</h2><p>An open-world game, a fighter, and a launcher: the range of the studio in three builds.</p></div></div>
+  <div class="spots" id="spots"></div>
 </div></section>
 
-<section class="band alt" id="work"><div class="wrap">
-  <div class="head"><div><h2>All work</h2><p>Every game and app from SB Labs. Filter, search, or open any project for details.</p></div></div>
+<section class="band paper" id="work"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">The catalogue</span><h2>All work</h2><p>Every SB Labs game and app. Filter by type or tag, search, or open any project for details and its roadmap.</p></div></div>
   <div class="bar">
-    <div class="tabs" role="group" aria-label="Filter projects" id="tabs"></div>
+    <div class="tabs" role="group" aria-label="Filter by type" id="tabs"></div>
     <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search games and apps" aria-label="Search projects"></label><select id="sort" aria-label="Sort projects"><option value="feat">Featured first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="kind">Games, then apps</option></select></div>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
-  <p class="count" id="count"></p>
+  <p class="count mut" id="count"></p>
   <div class="grid" id="grid" aria-live="polite"></div>
 </div></section>
 
 <section class="band" id="roadmap"><div class="wrap">
-  <div class="head"><div><h2>Roadmap</h2><p>What's being built now, what's planned next, and what has already shipped. Tap any item to open the project.</p></div><span class="kind">Updated November 2026</span></div>
+  <div class="sh"><div><span class="eyebrow">Roadmap</span><h2>What's next at SB Labs</h2><p>What's being built now, what's planned next, and what has already shipped. Tap any item to open the project.</p></div><span class="mut">Updated November 2026</span></div>
   <div class="board" id="board"></div>
 </div></section>
 
-<section class="band alt" id="about"><div class="wrap">
-  <div class="head"><div><h2>About SB Labs</h2><p>A one-person studio run by Shrikant Badal, who brings more than 15 years of work in big data, cloud and AI/ML to every build.</p></div></div>
-  <div class="why">
-    <div><b>Built for Android</b><p>Every project ships as a native-feeling Android app, tested on real devices before release.</p></div>
-    <div><b>Rooted in India</b><p>Pune streets, Vastu and Panchang, FDA inspections: ideas drawn from everyday Indian life.</p></div>
-    <div><b>Closed source</b><p>Source code stays private. Builds are shared as APKs on request or through app stores.</p></div>
+<section class="band paper" id="about"><div class="wrap">
+  <div class="agrid">
+    <div>
+      <span class="eyebrow">The studio</span>
+      <h2 style="font-size:clamp(32px,4.4vw,48px);margin-bottom:22px">One creator, built for Android</h2>
+      <p class="big">SB Labs is a one-person studio, from the first idea to the final build.</p>
+      <p class="body">By day, Shrikant Badal is an Associate Vice President with 18+ years in product management and data products across banking, financial services and insurance. SB Labs is where he brings that product thinking to games and apps: clear goals, streamlined workflows, and builds tested on real devices before they ship.</p>
+    </div>
+    <dl class="sheetfacts">
+      <div><dt>Founder</dt><dd>Shrikant Badal</dd></div>
+      <div><dt>Role</dt><dd>Associate Vice President, product management and data products</dd></div>
+      <div><dt>Experience</dt><dd>18+ years in banking, financial services and insurance (BFSI)</dd></div>
+      <div><dt>Platforms</dt><dd>Android phones and Android car head units</dd></div>
+      <div><dt>Portfolio</dt><dd id="pf">15 projects</dd></div>
+      <div><dt>Distribution</dt><dd>APK on request · closed source</dd></div>
+    </dl>
+  </div>
+  <div class="princ">
+    <div><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><b>Built for Android</b><p>Every project ships as an Android app, tested on real phones before release.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 5c2 3 2 7 0 11-2-4-2-8 0-11zM12 16c-3 0-7-2-8-6 4 0 6 2 8 6zM12 16c3 0 7-2 8-6-4 0-6 2-8 6zM5 19h14"/></svg><b>Rooted in India</b><p>Pune streets, Vastu and Panchang, food inspections: ideas drawn from everyday Indian life.</p></div>
+    <div><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><b>Closed source</b><p>The code stays private. Builds are shared as APKs on request.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="install"><div class="wrap">
-  <div class="head"><div><h2>How to install an APK</h2><p>SB Labs builds are shared as APK files. Installing one takes about a minute.</p></div></div>
-  <ol class="steps">
-    <li><b>Request the build</b><p>Use the request form or the button on any project. You'll get a download link by email.</p></li>
-    <li><b>Download the file</b><p>Open the link on your Android phone and save the .apk file.</p></li>
-    <li><b>Allow the install</b><p>When Android asks, allow your browser or file manager to install unknown apps. You can turn this off afterwards.</p></li>
-    <li><b>Open and enjoy</b><p>Tap the downloaded file, choose Install, then open it from your app drawer.</p></li>
-  </ol>
-  <h2 class="faqh">Common questions</h2>
-  <div class="faq">
-    <details><summary>Which devices are supported?</summary><p>SB Labs projects are built for Android phones, and Aether Car Launcher is made for Android car head units. iPhone is not supported.</p></details>
-    <details><summary>Is it safe to install an APK from outside the Play Store?</summary><p>Only install APKs from a source you trust. SB Labs builds are sent directly by the creator. Google Play Protect may scan the app before installing; that is normal.</p></details>
-    <details><summary>How do I go back to my old launcher?</summary><p>Open your phone's Settings, go to Apps, then Default apps, and choose a different Home app. The exact menu names vary a little between phone brands.</p></details>
-    <details><summary>Why isn't the source code public?</summary><p>SB Labs projects are closed source. Builds are shared so you can use them, while the code stays private.</p></details>
-    <details><summary>Can I report a bug or suggest a feature?</summary><p>Yes. Use the request form or email, mention the project, and describe what happened or what you'd like to see.</p></details>
+  <div class="sh"><div><span class="eyebrow">Getting started</span><h2>Install in about a minute</h2><p>SB Labs builds are shared as APK files. Here's how to get one running, and answers to common questions.</p></div></div>
+  <div class="igrid">
+    <ol class="steps">
+      <li><b>Request the build</b><p>Use the request form or the button on any project. You'll get a download link by email.</p></li>
+      <li><b>Download the file</b><p>Open the link on your Android phone and save the .apk file.</p></li>
+      <li><b>Allow the install</b><p>When Android asks, allow your browser or file manager to install unknown apps. You can turn this off afterwards.</p></li>
+      <li><b>Open and enjoy</b><p>Tap the downloaded file, choose Install, then open it from your app drawer.</p></li>
+    </ol>
+    <div class="faq">
+      <h3>Common questions</h3>
+      <details><summary>Which devices are supported?</summary><p>SB Labs projects are built for Android phones, and Aether Car Launcher is made for Android car head units. iPhone is not supported.</p></details>
+      <details><summary>Is it safe to install an APK from outside the Play Store?</summary><p>Only install APKs from a source you trust. SB Labs builds are sent directly by the creator. Google Play Protect may scan the app before installing; that is normal.</p></details>
+      <details><summary>How do I go back to my old launcher?</summary><p>Open your phone's Settings, go to Apps, then Default apps, and choose a different Home app. The exact menu names vary a little between phone brands.</p></details>
+      <details><summary>Why isn't the source code public?</summary><p>SB Labs projects are closed source. Builds are shared so you can use them, while the code stays private.</p></details>
+      <details><summary>Can I report a bug or suggest a feature?</summary><p>Yes. Use the request form or email, mention the project, and describe what happened or what you'd like to see.</p></details>
+    </div>
   </div>
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap cgrid">
   <div>
+    <span class="eyebrow">Get in touch</span>
     <h2>Want to try a build?</h2>
-    <p>Request an APK, send feedback, or talk about a collaboration. Pick the projects you want and your email app will open with the request written for you.</p>
-    <div class="cbox" style="margin-top:24px">
+    <p class="cp">Pick the projects you'd like to try and your email app opens with the request already written. Feedback and collaboration ideas are welcome too.</p>
+    <div class="mail">
       <span class="lbl">Email</span>
       <span class="em">shribadal@gmail.com</span>
-      <div class="crow"><button class="btn sun" id="copy">Copy email</button><a class="btn ghost" href="https://github.com/sbadal">GitHub · sbadal</a></div>
+      <div class="crow"><button class="btn acc" id="copy">Copy email</button><a class="btn line" href="https://github.com/sbadal">GitHub · sbadal</a></div>
     </div>
   </div>
-  <form class="cbox form" id="req" novalidate>
-    <span class="lbl">Request an APK</span>
+  <form class="form" id="req" novalidate>
+    <h3>Request an APK</h3>
     <label>Your name<input id="fn" autocomplete="name"></label>
-    <div><span class="lbl">Projects</span><div class="picks" id="picks"></div></div>
+    <div><span class="lbl2">Projects</span><div class="picks" id="picks"></div></div>
     <label>Message (optional)<textarea id="fm" placeholder="Your phone model, or anything else you'd like to add"></textarea></label>
     <p class="err" id="ferr" role="alert"></p>
-    <div class="crow"><button class="btn sun" type="submit">Email my request</button><button class="btn ghost" type="button" id="fcopy">Copy request</button></div>
+    <div class="crow"><button class="btn dark" type="submit">Email my request</button><button class="btn line" type="button" id="fcopy">Copy request</button></div>
   </form>
 </div></section>
 
-<footer><div class="wrap"><span>Created by SB Labs · Creator Shrikant Badal</span><span>© <span id="yr">2026</span> SB Labs. All rights reserved.</span></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top"><span class="mark">SB</span>SB Labs</a><span>Created by SB Labs · Creator Shrikant Badal</span><span>© <span id="yr">2026</span> SB Labs. All rights reserved.</span></div></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -346,17 +405,24 @@ const ST={now:['In progress','st-now'],next:['Planned','st-next'],done:['Release
 const upcoming=p=>(p.rm||[]).some(r=>r.s!=='done');
 const tagsHtml=p=>(upcoming(p)?'<span class="rmtag">On the roadmap</span>':'')+(p.dev?`<span class="dev">${esc(p.dev)}</span>`:'')+p.tags.map(t=>`<span>${esc(t)}</span>`).join('');
 const games=P.filter(p=>p.k==='game').length,apps=P.length-games;
-$('stats').innerHTML=`<div><b>${P.length}</b><span>projects</span></div><div><b>${games}</b><span>games</span></div><div><b>${apps}</b><span>apps</span></div>`;
-const dockIds=['orbit','sms','market','lights'];
-$('home').innerHTML=P.filter(p=>!dockIds.includes(p.id)).map((p,i)=>`<div style="animation-delay:${i*40}ms">${icon(p)}${esc(p.n.replace('Aether ','').replace(' Launcher',''))}</div>`).join('');
-$('dock').innerHTML=dockIds.map(id=>icon(P.find(p=>p.id===id))).join('');
-$('feat').innerHTML=P.filter(p=>p.feat).map(p=>`<article class="fcard"><div class="fart" style="background:${bg(p)}">${icon(p)}</div><div class="fbody"><span class="kind">${kind(p)} · Android</span><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><ul>${p.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="more" data-id="${p.id}">View details →</button></div></article>`).join('');
+$('facts').innerHTML=`<div><b>${P.length}</b><span>projects</span></div><div><b>${games}</b><span>games</span></div><div><b>${apps}</b><span>apps</span></div>`;
+$('pf').textContent=`${P.length} projects: ${games} games and ${apps} apps`;
 
-/* roadmap board */
+/* hero orbit */
+const RINGS=[['puneribhau','rann','orbit'],['emberhold','chaapamaaro','aether','market','rewire'],['kairio','desirush','bastionbash','aethercar','shodasha','sms','lights']];
+const RS=[[19,11.5],[32,10],[45,8.6]];
+$('orbit').insertAdjacentHTML('afterbegin',RINGS.map((ids,ri)=>`<div class="ring r${ri}"></div><div class="spin s${ri}">${ids.map((id,i)=>{const p=P.find(x=>x.id===id);if(!p)return'';const a=i/ids.length*360+ri*28-90;return `<div class="sat" style="--a:${a}deg;--r:${RS[ri][0]}cqw;--s:${RS[ri][1]}cqw"><button class="ob" data-id="${p.id}" aria-label="Open ${esc(p.n)}" title="${esc(p.n)}">${icon(p)}</button></div>`}).join('')}</div>`).join(''));
+
+/* spotlight */
+$('spots').innerHTML=P.filter(p=>p.feat).map(p=>{const nx=(p.rm||[]).find(r=>r.s!=='done');
+  return `<article class="spot"><div class="art" style="background:${bg(p)}"><span class="ghost"><svg viewBox="0 0 24 24">${G[p.g]}</svg></span>${icon(p)}<span class="alabel">${kind(p)} · Android</span></div><div class="stext"><span class="eyebrow">Featured ${kind(p).toLowerCase()}</span><h3>${esc(p.n)}</h3><p class="d">${esc(p.t)}</p><ul class="checks">${p.f.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${nx?`<p class="rmnote ${ST[nx.s][1]}"><span class="dot"></span><b>${ST[nx.s][0]}</b>${esc(nx.t)}</p>`:''}<div class="crow"><button class="btn dark" data-id="${p.id}">View details</button><button class="btn line" data-req="${p.id}">Request APK</button></div></div></article>`}).join('');
+
+/* roadmap */
 $('board').innerHTML=['now','next','done'].map(st=>{const items=P.flatMap(p=>(p.rm||[]).filter(r=>r.s===st).map(r=>({p,r})));
   return `<div class="col ${ST[st][1]}"><h3><span class="dot"></span>${ST[st][0]}<small>${items.length}</small></h3>${items.length?items.map(({p,r})=>`<button class="ritem" data-id="${p.id}">${icon(p)}<span><b>${esc(p.n)}</b>${esc(r.t)}</span></button>`).join(''):'<p class="cempty">Nothing here yet.</p>'}</div>`}).join('');
 const rmHtml=p=>p.rm&&p.rm.length?`<h4>Roadmap</h4><ol class="rm">${['now','next','done'].flatMap(st=>p.rm.filter(r=>r.s===st)).map(r=>`<li class="${ST[r.s][1]}"><span class="st">${ST[r.s][0]}</span>${esc(r.t)}</li>`).join('')}</ol>`:'';
-/* catalogue: type tabs, tag chips, search, sort */
+
+/* catalogue */
 let f='all',q='',tag='',sort='feat';
 const TAGS=[...new Set(P.flatMap(p=>p.tags))].sort((a,b)=>a.localeCompare(b));
 const T=[['all','All',P.length],['game','Games',games],['app','Apps',apps]];
@@ -367,7 +433,7 @@ const visible=()=>P.filter(p=>(f==='all'||p.k===f)&&(!tag||p.tags.includes(tag))
 const render=()=>{
   const list=visible();
   $('count').textContent=list.length===P.length?`Showing all ${P.length} projects`:`Showing ${list.length} of ${P.length} projects`;
-  $('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="row">${icon(p)}<div><h3><button data-id="${p.id}">${esc(p.n)}</button></h3><span class="kind">${kind(p)} · Android</span></div></div><p>${esc(p.t)}</p><div class="tags">${tagsHtml(p)}</div></article>`).join(''):`<div class="empty">No projects match these filters.<br><button class="btn ghost" id="clr">Clear filters</button></div>`;
+  $('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="row">${icon(p)}<div><h3><button data-id="${p.id}">${esc(p.n)}</button></h3><span class="kind">${kind(p)} · Android</span></div></div><p>${esc(p.t)}</p><div class="tags">${tagsHtml(p)}</div></article>`).join(''):`<div class="empty">No projects match these filters.<br><button class="btn line" id="clr">Clear filters</button></div>`;
 };
 const refresh=()=>{drawTabs();drawChips();render()};
 refresh();
@@ -386,40 +452,38 @@ $('copy').addEventListener('click',()=>copyText(EMAIL,'Email copied'));
 $('picks').innerHTML=P.map(p=>`<label><input type="checkbox" value="${p.id}">${esc(p.n)}</label>`).join('');
 const picked=()=>[...$('picks').querySelectorAll('input:checked')].map(i=>P.find(p=>p.id===i.value).n);
 const pick=id=>{const box=$('picks').querySelector(`input[value="${id}"]`);if(box)box.checked=true};
+const goRequest=id=>{pick(id);$('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fn').focus({preventScroll:true}),450)};
 const buildReq=()=>{
   const name=$('fn').value.trim(),list=picked(),msg=$('fm').value.trim();
   if(!name){$('ferr').textContent='Please enter your name.';$('fn').focus();return null}
   if(!list.length){$('ferr').textContent='Choose at least one project.';return null}
   $('ferr').textContent='';
-  const subject='APK request: '+list.join(', ');
-  const body=`Hi Shrikant,\n\nI'd like to try: ${list.join(', ')}.\n${msg?'\n'+msg+'\n':''}\nThanks,\n${name}`;
-  return {subject,body};
+  return {subject:'APK request: '+list.join(', '),body:`Hi Shrikant,\n\nI'd like to try: ${list.join(', ')}.\n${msg?'\n'+msg+'\n':''}\nThanks,\n${name}`};
 };
-$('req').addEventListener('submit',e=>{e.preventDefault();const r=buildReq();if(!r)return;
-  toast('Opening your email app…');
-  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
-});
-$('fcopy').addEventListener('click',()=>{const r=buildReq();if(r)copyText(`To: ${EMAIL}\nSubject: ${r.subject}\n\n${r.body}`,'Request copied — paste it into any email')});
+$('req').addEventListener('submit',e=>{e.preventDefault();const r=buildReq();if(!r)return;toast('Opening your email app…');location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`});
+$('fcopy').addEventListener('click',()=>{const r=buildReq();if(r)copyText(`To: ${EMAIL}\nSubject: ${r.subject}\n\n${r.body}`,'Request copied. Paste it into any email.')});
 
-/* project sheet with prev/next and shareable links */
+/* project sheet */
 const sheet=$('sheet'),panel=$('panel');let last=null,cur=null;
 const setHash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(err){}};
 const order=()=>{const v=visible();return v.some(p=>p.id===cur)?v:P};
 const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;cur=id;
   const o=order(),i=o.findIndex(x=>x.id===id),prev=o[(i-1+o.length)%o.length],next=o[(i+1)%o.length];
-  panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="row">${icon(p)}<div><h3 id="dt">${esc(p.n)}</h3><span class="kind">${kind(p)} · Android · Created by SB Labs</span></div></div><p>${esc(p.t)}</p><h4>Highlights</h4><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-top:16px">${tagsHtml(p)}</div>${rmHtml(p)}<div class="avail"><p>Available as an Android APK on request. Source code is private.</p><div class="crow"><button class="btn dark" id="preq">Request this APK</button><button class="btn ghost" id="pshare">Copy link</button></div></div><div class="nav2"><button class="btn ghost" data-go="${prev.id}">← ${esc(prev.n)}</button><button class="btn ghost" data-go="${next.id}">${esc(next.n)} →</button></div>`;
+  panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="phead" style="background:${bg(p)}"><div class="row">${icon(p)}<div><h3 id="dt">${esc(p.n)}</h3><span class="kind">${kind(p)} · Android · Created by SB Labs</span></div></div></div><div class="pbody"><p>${esc(p.t)}</p><h4>Highlights</h4><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-top:16px">${tagsHtml(p)}</div>${rmHtml(p)}<div class="avail"><p>Available as an Android APK on request. Source code is private.</p><div class="crow"><button class="btn dark" id="preq">Request this APK</button><button class="btn line" id="pshare">Copy link</button></div></div><div class="nav2"><button class="btn line" data-go="${prev.id}">← ${esc(prev.n)}</button><button class="btn line" data-go="${next.id}">${esc(next.n)} →</button></div></div>`;
   if(!sheet.classList.contains('open')){sheet.classList.add('open');document.body.style.overflow='hidden'}
-  setHash('#p-'+id);
-  panel.querySelector('.close').focus();panel.scrollTop=0;
+  setHash('#p-'+id);panel.querySelector('.close').focus();panel.scrollTop=0;
 };
 const close=()=>{if(!sheet.classList.contains('open'))return;sheet.classList.remove('open');document.body.style.overflow='';cur=null;setHash('');if(last)last.focus()};
 panel.addEventListener('click',e=>{
   if(e.target.closest('.close'))return close();
   const go=e.target.closest('[data-go]');if(go)return open(go.dataset.go);
   if(e.target.id==='pshare')return copyText(location.href.split('#')[0]+'#p-'+cur,'Link copied');
-  if(e.target.id==='preq'){const id=cur;close();pick(id);$('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fn').focus({preventScroll:true}),400)}
+  if(e.target.id==='preq'){const id=cur;close();goRequest(id)}
 });
-document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!sheet.contains(b)){last=b;open(b.dataset.id)}});
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-req]');if(r)return goRequest(r.dataset.req);
+  const b=e.target.closest('[data-id]');if(b&&!sheet.contains(b)){last=b;open(b.dataset.id)}
+});
 sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
 document.addEventListener('keydown',e=>{
   if(!sheet.classList.contains('open'))return;
@@ -429,13 +493,11 @@ document.addEventListener('keydown',e=>{
 const fromHash=()=>{const h=location.hash;if(h.startsWith('#p-')&&P.some(p=>'#p-'+p.id===h))open(h.slice(3))};
 fromHash();window.addEventListener('hashchange',fromHash);
 
-/* back to top, clock, year */
-const top=$('totop');
-const onScroll=()=>top.classList.toggle('show',window.scrollY>700);
+/* back to top, year */
+const toTop=$('totop');
+const onScroll=()=>toTop.classList.toggle('show',window.scrollY>800);
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-const ck=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false})};
-ck();setInterval(ck,30000);
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 $('yr').textContent=new Date().getFullYear();
 }
 </script>
