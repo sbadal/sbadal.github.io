@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="SB Labs — Android games and apps by Shrikant Badal.">
 <title>SB Labs Portfolio</title>
+<meta property="og:title" content="SB Labs — Android games and apps">
+<meta property="og:description" content="Games and apps by Shrikant Badal. Browse the projects and request an APK.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sbadal.github.io/">
+<meta name="theme-color" content="#c9531f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c9531f'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='900' font-size='24' text-anchor='middle' fill='white'%3ESB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -110,7 +116,7 @@ input[type=search]{width:100%;min-height:46px;padding:0 16px 0 42px;border-radiu
 .why b{display:block;font:800 19px Archivo,sans-serif;margin-bottom:8px}
 .why p{color:var(--muted);font-size:15px}
 .contact{background:#170d06;color:#fbf3ec}
-.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
 .contact h2{font-size:clamp(30px,4vw,44px);color:var(--sun)}
 .contact p{color:#d8c4b5;margin-top:12px;max-width:34em}
 .cbox{padding:24px;border-radius:20px;background:#241710;border:1px solid #3a2a20;display:flex;flex-direction:column;gap:14px}
@@ -120,6 +126,41 @@ input[type=search]{width:100%;min-height:46px;padding:0 16px 0 42px;border-radiu
 .contact .ghost{color:#fbf3ec}
 footer{padding:22px max(5vw,16px);border-top:1px solid #3a2a20;background:#170d06;color:#c4b0a1;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* catalogue tools */
+.tools{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 320px;justify-content:flex-end}
+select{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}
+.chips button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:#fff}
+.count{font-size:14px;color:var(--muted);margin-bottom:14px}
+/* install + faq */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;margin:0 0 48px;padding:0;list-style:none}
+.steps li{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--saf) 14%,transparent);color:var(--saf);font:800 16px Archivo,sans-serif;margin-bottom:12px}
+.steps b{display:block;font:700 17px Archivo,sans-serif;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:15px}
+.faqh{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:600 17px Inter,sans-serif;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--saf)}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{color:var(--muted);padding:0 0 18px;max-width:62em}
+/* request form */
+.form label{display:grid;gap:6px;font-size:14px;color:#d8c4b5}
+.form input:not([type=checkbox]),.form textarea{width:100%;min-height:46px;padding:12px 14px;border-radius:12px;border:1px solid #3a2a20;background:#170d06;color:#fbf3ec;font:16px Inter,sans-serif}
+.form textarea{min-height:92px;resize:vertical}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.picks label{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #3a2a20;font-size:13.5px;color:#fbf3ec;cursor:pointer}
+.picks label:has(input:checked){background:#3a2414;border-color:var(--sun)}
+.picks input{width:16px;height:16px;margin:0;accent-color:var(--sun)}
+.err{color:#ffb4a2;font-size:14px;min-height:1.3em;margin:0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nav2 .btn{flex:1 1 180px;overflow:hidden;text-overflow:ellipsis}
+.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.totop.show{opacity:1;pointer-events:auto}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.tools{justify-content:stretch}.tools select,.tools .search{flex:1 1 100%;max-width:none}}
 /* sheet */
 .sheet{position:fixed;inset:0;background:rgba(20,8,2,.55);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
 .sheet.open{display:flex}
@@ -144,7 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <a class="skip" href="#work">Skip to projects</a>
 <header class="top"><div class="hbar">
   <a class="logo" href="#top"><i>SB</i>SB Labs</a>
-  <nav class="links" aria-label="Sections"><a href="#featured">Featured</a><a href="#work">All work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#featured">Featured</a><a href="#work">All work</a><a href="#about">About</a><a href="#install">Install</a><a href="#contact">Contact</a></nav>
   <a class="btn dark" href="#contact">Get in touch</a>
 </div></header>
 
@@ -174,8 +215,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="head"><div><h2>All work</h2><p>Every game and app from SB Labs. Filter, search, or open any project for details.</p></div></div>
   <div class="bar">
     <div class="tabs" role="group" aria-label="Filter projects" id="tabs"></div>
-    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search games and apps" aria-label="Search projects"></label>
+    <div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search games and apps" aria-label="Search projects"></label><select id="sort" aria-label="Sort projects"><option value="feat">Featured first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="kind">Games, then apps</option></select></div>
   </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
+  <p class="count" id="count"></p>
   <div class="grid" id="grid" aria-live="polite"></div>
 </div></section>
 
@@ -188,20 +231,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="band contact" id="contact"><div class="wrap cgrid">
-  <div><h2>Want to try a build?</h2><p>Write in to request an APK, report feedback, or talk about a collaboration. Mention the project you're interested in.</p></div>
-  <div class="cbox">
-    <span class="lbl">Email</span>
-    <span class="em" id="em">shribadal@gmail.com</span>
-    <div class="crow"><button class="btn sun" id="copy">Copy email</button><a class="btn ghost" href="mailto:shribadal@gmail.com?subject=SB%20Labs">Open mail app</a></div>
-    <a class="btn ghost" href="https://github.com/sbadal">GitHub · sbadal</a>
+<section class="band alt" id="install"><div class="wrap">
+  <div class="head"><div><h2>How to install an APK</h2><p>SB Labs builds are shared as APK files. Installing one takes about a minute.</p></div></div>
+  <ol class="steps">
+    <li><b>Request the build</b><p>Use the request form or the button on any project. You'll get a download link by email.</p></li>
+    <li><b>Download the file</b><p>Open the link on your Android phone and save the .apk file.</p></li>
+    <li><b>Allow the install</b><p>When Android asks, allow your browser or file manager to install unknown apps. You can turn this off afterwards.</p></li>
+    <li><b>Open and enjoy</b><p>Tap the downloaded file, choose Install, then open it from your app drawer.</p></li>
+  </ol>
+  <h2 class="faqh">Common questions</h2>
+  <div class="faq">
+    <details><summary>Which devices are supported?</summary><p>SB Labs projects are built for Android phones, and Aether Car Launcher is made for Android car head units. iPhone is not supported.</p></details>
+    <details><summary>Is it safe to install an APK from outside the Play Store?</summary><p>Only install APKs from a source you trust. SB Labs builds are sent directly by the creator. Google Play Protect may scan the app before installing; that is normal.</p></details>
+    <details><summary>How do I go back to my old launcher?</summary><p>Open your phone's Settings, go to Apps, then Default apps, and choose a different Home app. The exact menu names vary a little between phone brands.</p></details>
+    <details><summary>Why isn't the source code public?</summary><p>SB Labs projects are closed source. Builds are shared so you can use them, while the code stays private.</p></details>
+    <details><summary>Can I report a bug or suggest a feature?</summary><p>Yes. Use the request form or email, mention the project, and describe what happened or what you'd like to see.</p></details>
   </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div>
+    <h2>Want to try a build?</h2>
+    <p>Request an APK, send feedback, or talk about a collaboration. Pick the projects you want and your email app will open with the request written for you.</p>
+    <div class="cbox" style="margin-top:24px">
+      <span class="lbl">Email</span>
+      <span class="em">shribadal@gmail.com</span>
+      <div class="crow"><button class="btn sun" id="copy">Copy email</button><a class="btn ghost" href="https://github.com/sbadal">GitHub · sbadal</a></div>
+    </div>
+  </div>
+  <form class="cbox form" id="req" novalidate>
+    <span class="lbl">Request an APK</span>
+    <label>Your name<input id="fn" autocomplete="name"></label>
+    <div><span class="lbl">Projects</span><div class="picks" id="picks"></div></div>
+    <label>Message (optional)<textarea id="fm" placeholder="Your phone model, or anything else you'd like to add"></textarea></label>
+    <p class="err" id="ferr" role="alert"></p>
+    <div class="crow"><button class="btn sun" type="submit">Email my request</button><button class="btn ghost" type="button" id="fcopy">Copy request</button></div>
+  </form>
 </div></section>
 
 <footer><div class="wrap"><span>Created by SB Labs · Creator Shrikant Badal</span><span>© <span id="yr">2026</span> SB Labs. All rights reserved.</span></div></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
 
 <script>
 {
@@ -245,38 +317,92 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const bg=p=>`linear-gradient(145deg,${p.c[0]},${p.c[1]})`;
 const icon=p=>`<span class="ic" style="background:${bg(p)}"><svg viewBox="0 0 24 24">${G[p.g]}</svg></span>`;
 const kind=p=>p.k==='game'?'Game':'App';
+const tagsHtml=p=>(p.dev?`<span class="dev">${esc(p.dev)}</span>`:'')+p.tags.map(t=>`<span>${esc(t)}</span>`).join('');
 const games=P.filter(p=>p.k==='game').length,apps=P.length-games;
 $('stats').innerHTML=`<div><b>${P.length}</b><span>projects</span></div><div><b>${games}</b><span>games</span></div><div><b>${apps}</b><span>apps</span></div>`;
 const dockIds=['orbit','sms','market','lights'];
 $('home').innerHTML=P.filter(p=>!dockIds.includes(p.id)).map((p,i)=>`<div style="animation-delay:${i*40}ms">${icon(p)}${esc(p.n.replace('Aether ','').replace(' Launcher',''))}</div>`).join('');
 $('dock').innerHTML=dockIds.map(id=>icon(P.find(p=>p.id===id))).join('');
 $('feat').innerHTML=P.filter(p=>p.feat).map(p=>`<article class="fcard"><div class="fart" style="background:${bg(p)}">${icon(p)}</div><div class="fbody"><span class="kind">${kind(p)} · Android</span><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><ul>${p.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="more" data-id="${p.id}">View details →</button></div></article>`).join('');
-let f='all',q='';
+
+/* catalogue: type tabs, tag chips, search, sort */
+let f='all',q='',tag='',sort='feat';
+const TAGS=[...new Set(P.flatMap(p=>p.tags))].sort((a,b)=>a.localeCompare(b));
 const T=[['all','All',P.length],['game','Games',games],['app','Apps',apps]];
 const drawTabs=()=>{$('tabs').innerHTML=T.map(([v,l,n])=>`<button data-f="${v}" aria-pressed="${f===v}">${l}<small>${n}</small></button>`).join('')};
+const drawChips=()=>{$('chips').innerHTML=`<button data-t="" aria-pressed="${!tag}">All tags</button>`+TAGS.map(t=>`<button data-t="${esc(t)}" aria-pressed="${tag===t}">${esc(t)}</button>`).join('')};
+const SORTS={feat:(a,b)=>(b.feat||0)-(a.feat||0),az:(a,b)=>a.n.localeCompare(b.n),za:(a,b)=>b.n.localeCompare(a.n),kind:(a,b)=>a.k===b.k?0:(a.k==='game'?-1:1)};
+const visible=()=>P.filter(p=>(f==='all'||p.k===f)&&(!tag||p.tags.includes(tag))&&(p.n+' '+p.t+' '+p.tags.join(' ')+' '+p.f.join(' ')).toLowerCase().includes(q)).sort(SORTS[sort]);
 const render=()=>{
-  const list=P.filter(p=>(f==='all'||p.k===f)&&(p.n+' '+p.t+' '+p.tags.join(' ')).toLowerCase().includes(q));
-  $('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="row">${icon(p)}<div><h3><button data-id="${p.id}">${esc(p.n)}</button></h3><span class="kind">${kind(p)} · Android</span></div></div><p>${esc(p.t)}</p><div class="tags">${p.dev?`<span class="dev">${esc(p.dev)}</span>`:''}${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join(''):`<div class="empty">No projects match “${esc(q)}”.<br><button class="btn ghost" id="clr">Clear search</button></div>`;
+  const list=visible();
+  $('count').textContent=list.length===P.length?`Showing all ${P.length} projects`:`Showing ${list.length} of ${P.length} projects`;
+  $('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="row">${icon(p)}<div><h3><button data-id="${p.id}">${esc(p.n)}</button></h3><span class="kind">${kind(p)} · Android</span></div></div><p>${esc(p.t)}</p><div class="tags">${tagsHtml(p)}</div></article>`).join(''):`<div class="empty">No projects match these filters.<br><button class="btn ghost" id="clr">Clear filters</button></div>`;
 };
-drawTabs();render();
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;drawTabs();render()});
+const refresh=()=>{drawTabs();drawChips();render()};
+refresh();
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;refresh()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;refresh()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
-$('grid').addEventListener('click',e=>{if(e.target.id==='clr'){$('q').value='';q='';render();$('q').focus()}});
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
-const copy=async()=>{try{await navigator.clipboard.writeText(EMAIL);toast('Email copied')}catch(err){toast('Copy failed: '+EMAIL)}};
-$('copy').addEventListener('click',copy);
-const sheet=$('sheet'),panel=$('panel');let last=null;
-const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;
-  const subj=encodeURIComponent('APK request: '+p.n);
-  panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="row">${icon(p)}<div><h3 id="dt">${esc(p.n)}</h3><span class="kind">${kind(p)} · Android · Created by SB Labs</span></div></div><p>${esc(p.t)}</p><h4>Highlights</h4><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-top:16px">${p.dev?`<span class="dev">${esc(p.dev)}</span>`:''}${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="avail"><p>Available as an Android APK on request. Source code is private.</p><div class="crow"><a class="btn dark" href="mailto:${EMAIL}?subject=${subj}">Request this APK</a><button class="btn ghost" id="pcopy">Copy email</button></div></div>`;
-  sheet.classList.add('open');document.body.style.overflow='hidden';
-  panel.querySelector('.close').addEventListener('click',close);$('pcopy').addEventListener('click',copy);
-  panel.querySelector('.close').focus();
+$('sort').addEventListener('change',e=>{sort=e.target.value;render()});
+$('grid').addEventListener('click',e=>{if(e.target.id==='clr'){$('q').value='';q='';tag='';f='all';refresh();$('q').focus()}});
+
+/* toast + copy */
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2000)};
+const copyText=async(text,msg)=>{try{await navigator.clipboard.writeText(text);toast(msg)}catch(err){toast('Copy failed. Select the text and copy it manually.')}};
+$('copy').addEventListener('click',()=>copyText(EMAIL,'Email copied'));
+
+/* request form */
+$('picks').innerHTML=P.map(p=>`<label><input type="checkbox" value="${p.id}">${esc(p.n)}</label>`).join('');
+const picked=()=>[...$('picks').querySelectorAll('input:checked')].map(i=>P.find(p=>p.id===i.value).n);
+const pick=id=>{const box=$('picks').querySelector(`input[value="${id}"]`);if(box)box.checked=true};
+const buildReq=()=>{
+  const name=$('fn').value.trim(),list=picked(),msg=$('fm').value.trim();
+  if(!name){$('ferr').textContent='Please enter your name.';$('fn').focus();return null}
+  if(!list.length){$('ferr').textContent='Choose at least one project.';return null}
+  $('ferr').textContent='';
+  const subject='APK request: '+list.join(', ');
+  const body=`Hi Shrikant,\n\nI'd like to try: ${list.join(', ')}.\n${msg?'\n'+msg+'\n':''}\nThanks,\n${name}`;
+  return {subject,body};
 };
-const close=()=>{sheet.classList.remove('open');document.body.style.overflow='';if(last)last.focus()};
+$('req').addEventListener('submit',e=>{e.preventDefault();const r=buildReq();if(!r)return;
+  toast('Opening your email app…');
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
+});
+$('fcopy').addEventListener('click',()=>{const r=buildReq();if(r)copyText(`To: ${EMAIL}\nSubject: ${r.subject}\n\n${r.body}`,'Request copied — paste it into any email')});
+
+/* project sheet with prev/next and shareable links */
+const sheet=$('sheet'),panel=$('panel');let last=null,cur=null;
+const setHash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(err){}};
+const order=()=>{const v=visible();return v.some(p=>p.id===cur)?v:P};
+const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;cur=id;
+  const o=order(),i=o.findIndex(x=>x.id===id),prev=o[(i-1+o.length)%o.length],next=o[(i+1)%o.length];
+  panel.innerHTML=`<button class="close" aria-label="Close">×</button><div class="row">${icon(p)}<div><h3 id="dt">${esc(p.n)}</h3><span class="kind">${kind(p)} · Android · Created by SB Labs</span></div></div><p>${esc(p.t)}</p><h4>Highlights</h4><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-top:16px">${tagsHtml(p)}</div><div class="avail"><p>Available as an Android APK on request. Source code is private.</p><div class="crow"><button class="btn dark" id="preq">Request this APK</button><button class="btn ghost" id="pshare">Copy link</button></div></div><div class="nav2"><button class="btn ghost" data-go="${prev.id}">← ${esc(prev.n)}</button><button class="btn ghost" data-go="${next.id}">${esc(next.n)} →</button></div>`;
+  if(!sheet.classList.contains('open')){sheet.classList.add('open');document.body.style.overflow='hidden'}
+  setHash('#p-'+id);
+  panel.querySelector('.close').focus();panel.scrollTop=0;
+};
+const close=()=>{if(!sheet.classList.contains('open'))return;sheet.classList.remove('open');document.body.style.overflow='';cur=null;setHash('');if(last)last.focus()};
+panel.addEventListener('click',e=>{
+  if(e.target.closest('.close'))return close();
+  const go=e.target.closest('[data-go]');if(go)return open(go.dataset.go);
+  if(e.target.id==='pshare')return copyText(location.href.split('#')[0]+'#p-'+cur,'Link copied');
+  if(e.target.id==='preq'){const id=cur;close();pick(id);$('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fn').focus({preventScroll:true}),400)}
+});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!sheet.contains(b)){last=b;open(b.dataset.id)}});
 sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});
+document.addEventListener('keydown',e=>{
+  if(!sheet.classList.contains('open'))return;
+  if(e.key==='Escape')close();
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const b=panel.querySelectorAll('[data-go]')[e.key==='ArrowLeft'?0:1];if(b)open(b.dataset.go)}
+});
+const fromHash=()=>{const h=location.hash;if(h.startsWith('#p-')&&P.some(p=>'#p-'+p.id===h))open(h.slice(3))};
+fromHash();window.addEventListener('hashchange',fromHash);
+
+/* back to top, clock, year */
+const top=$('totop');
+const onScroll=()=>top.classList.toggle('show',window.scrollY>700);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 const ck=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false})};
 ck();setInterval(ck,30000);
 $('yr').textContent=new Date().getFullYear();
